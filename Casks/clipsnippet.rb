@@ -12,9 +12,8 @@ cask "clipsnippet" do
 
   app "ClipSnippet.app"
 
-  postflight do
-    system_command "xattr",
-                   args: ["-cr", "#{appdir}/ClipSnippet.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "/Applications/ClipSnippet.app"], must_succeed: false
   end
 
   zap trash: [
